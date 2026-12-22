@@ -1,4 +1,4 @@
-<!-- DRAFT, December 22, 2026: waiting for the user's approval.
+<!-- Page copy and cover approved by the user December 22, 2026 ("Approve all three").
 Page: https://thegrumpygamedev.itch.io/rotrbif-of-splorr (RETURN OF THE REALLY BAD IF, 2026). Paste from the Latest version line down; nothing here is published by the repo.
 The author's text is kept word for word. Added: the first line and everything from "Now in Odin" down. No command is given away, here or in the new screenshots.
 Page settings: kind HTML, played in browser, "Click to launch in fullscreen", mobile friendly, custom noun "Metaphor", AI disclosure Yes (Code; the page says "No generative AI was used", true of the Visual Basic build only), external link "Latest version (GitHub Pages)" to https://playdeezgames.github.io/rotrbif-of-splorr/ . Status (In development) and price (name your own price) stay as they are unless the user says otherwise. Keep the red crosshatched hint screenshot (assets/screenshots/03-general-hints.png). Remove the Windows, macOS and Linux downloads (the rule for ports). -->

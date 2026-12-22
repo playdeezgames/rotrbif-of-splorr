@@ -1,6 +1,6 @@
 # Now you can be misunderstood in the browser
 
-*Draft for December 28, 2026 (not for the post: this line). Post type: Major update or launch. Waiting for the user's approval; posting it still needs the user's yes on the day.*
+*Draft for December 28, 2026 (not for the post: this line). Post type: Major update or launch. Approved by the user December 22, 2026 ("Approve all three"); posting it still needs the user's yes on the day.*
 
 ROTRBIF# of SPLORR!! was made in Visual Basic for RETURN OF THE REALLY BAD IF earlier this year. It has been rebuilt in Odin and WebAssembly, so it runs in the browser and there is nothing to download any more.
 
