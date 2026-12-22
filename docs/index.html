@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ROTRBIF# of SPLORR!!</title>
+<link rel="icon" href="data:,">
+<style>
+  /* The 2026 console: a yellow screen, with black behind whatever was written on it. */
+  :root { color-scheme: light; }
+  body { margin: 0; display: flex; flex-direction: column; min-height: 100vh; min-height: 100dvh; background: #f9f1a5; color: #ccc; font: 16px/1.3 Consolas, "DejaVu Sans Mono", Menlo, monospace; }
+  main { box-sizing: border-box; flex: 1; width: 100%; padding: 8px; cursor: text; }
+  h1 { margin: 0 0 21px; text-align: center; font-size: 0; }
+  h1 span { display: inline-block; padding: 0 1ch; background: #0c0c0c; color: #c800b0; font: bold min(20px, calc((100vw - 20px) / 51))/1.2 Consolas, "DejaVu Sans Mono", Menlo, monospace; text-align: left; white-space: pre; }
+  p { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+  p span { background: #0c0c0c; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+  .red { color: #ff5c66; }
+  .olive { color: #c19c00; }
+  form { display: flex; background: #0c0c0c; }
+  form:not(:focus-within) { outline: 1px dashed #0c0c0c; outline-offset: 2px; }
+  label { color: #c19c00; white-space: pre; }
+  input { flex: 1; min-width: 0; padding: 0; border: 0; outline: 0; border-radius: 0; background: none; color: #ccc; caret-color: #ccc; font: inherit; }
+  footer { max-width: 84ch; margin: 0 auto; padding: 24px 12px 12px; color: #4a4520; font-size: 12px; text-align: center; }
+  footer a, footer button { color: #1c1a08; }
+  footer button { background: none; border: 0; padding: 0; font: inherit; text-decoration: underline; cursor: pointer; }
+</style>
+</head>
+<body>
+<main>
+  <h1 aria-label="ROTRBIF# of SPLORR!!"><span id="art" aria-hidden="true"></span></h1>
+  <div id="log" aria-live="polite"></div>
+  <form id="form" autocomplete="off"><label for="typed">&gt; </label><input id="typed" type="text" maxlength="1000" enterkeyhint="send" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Command"></form>
+</main>
+<footer>
+  ROTRBIF# of SPLORR!! by TheGrumpyGameDev, for RETURN OF THE REALLY BAD IF (Visual Basic, 2026). Rebuilt in Odin and WebAssembly in December 2026 by Claude, an AI agent (Claude Code), at the author's direction. Yer story is kept in this browser.<span class="ll-only" hidden> Feedback by LootLocker.</span><br>
+  <button id="over" type="button">Start over</button> &middot; <span class="ll-only" hidden><a href="#" id="feedback-link">Send feedback</a> &middot; </span><a href="https://thegrumpygamedev.itch.io/">itch.io</a> &middot; <a href="https://playdeezgames.github.io/oeuvre-of-splorr/">more games</a>
+</footer>
+<script src="odin.js?v=867317f8e9"></script>
+<script src="lootlocker.js?v=867317f8e9"></script>
+<script>
+// Feedback (the shared SPLORR!! LootLocker form, splorr/Tech/LootLocker.md in the vault). The link stays
+// hidden while LL_KEY is empty: no LootLocker game yet (creating one is the author's call).
+const LL_DOMAIN = "";
+const LL_KEY = "";
+const feedback = LL_KEY ? LootLocker({
+  domain: LL_DOMAIN, key: LL_KEY, version: "1.0.0", idKey: "rotrbif-of-splorr:ll-player",
+}).feedbackDialog({ game: "ROTRBIF# of SPLORR!!" }) : null;
+if (feedback) {
+  document.querySelectorAll(".ll-only").forEach((el) => { el.hidden = false; });
+  document.getElementById("feedback-link").addEventListener("click", (e) => { e.preventDefault(); feedback.open(); });
+}
+</script>
+<script>
+  const TITLE_ART = String.raw`
+ ____     ___    _____   ____    ____    ___   _____     _  _                 __
+|  _ \   / _ \  |_   _| |  _ \  | __ )  |_ _| |  ___|  _| || |_       ___    / _|
+| |_) | | | | |   | |   | |_) | |  _ \   | |  | |_    |_  ..  _|     / _ \  | |_
+|  _ <  | |_| |   | |   |  _ <  | |_) |  | |  |  _|   |_      _|    | (_) | |  _|
+|_| \_\  \___/    |_|   |_| \_\ |____/  |___| |_|       |_||_|       \___/  |_|
+
+              ____    ____    _        ___    ____    ____    _   _
+             / ___|  |  _ \  | |      / _ \  |  _ \  |  _ \  | | | |
+             \___ \  | |_) | | |     | | | | | |_) | | |_) | | | | |
+              ___) | |  __/  | |___  | |_| | |  _ <  |  _ <  |_| |_|
+             |____/  |_|     |_____|  \___/  |_| \_\ |_| \_\ (_) (_)`.slice(1);
+  const $ = (id) => document.getElementById(id);
+  const log = $("log"), typed = $("typed");
+  $("art").textContent = TITLE_ART;
+  // A story is its seed and every command so far: the game makes the same one from them again. Change the
+  // number in the key when the rules or the world change.
+  const SAVE_KEY = "rotrbif-of-splorr:story1";
+  const memory = new odin.WasmMemoryInterface();
+  let story = null, current = "", said = "";
+
+  const write = (text, color, before) => {
+    const p = document.createElement("p");
+    if (before) p.append(Object.assign(document.createElement("span"), { className: "olive", textContent: before }));
+    p.append(Object.assign(document.createElement("span"), { className: color || "", textContent: text }));
+    log.append(p);
+  };
+  const keep = () => { try { story ? localStorage.setItem(SAVE_KEY, JSON.stringify(story)) : localStorage.removeItem(SAVE_KEY); } catch (e) {} };
+  const begin = () => {
+    log.textContent = "";
+    $("over").textContent = "Start over";
+    story = { seed: Math.floor(Math.random() * 2 ** 53), commands: [] };
+    memory.exports.start(story.seed);
+  };
+  // What the game makes of one command; the state it returns is described in src/web/main.odin.
+  const run = (text) => {
+    current = text;
+    const state = memory.exports.command();
+    write(text, "", "> ");
+    for (const line of said.split("\n").slice(0, -1)) write(line, line === "INVALID COMMAND!" ? "red" : "");
+    return state;
+  };
+  const load = () => {
+    try {
+      const old = JSON.parse(localStorage.getItem(SAVE_KEY));
+      if (!Number.isSafeInteger(old.seed) || old.seed < 0 || !old.commands.every((c) => typeof c === "string")) return;
+      story = { seed: old.seed, commands: old.commands };
+      memory.exports.start(story.seed);
+      for (const text of story.commands) run(text);
+    } catch (e) { begin(); }
+  };
+  const down = () => scrollTo(0, Math.max(0, $("form").getBoundingClientRect().bottom + scrollY - innerHeight + 24));
+
+  $("form").addEventListener("submit", (e) => {
+    e.preventDefault();
+    const text = typed.value;
+    if (!text.trim() || !story) return;
+    typed.value = "";
+    const state = run(text);
+    if (state === 2) begin(); // quitting closed the console; here it opens again
+    else story.commands.push(text);
+    if (state === 1) { // the dead are not kept, but can still type
+      const dead = story; story = null; keep(); story = dead; story.dead = true;
+    } else if (!story.dead) keep();
+    down();
+  });
+  $("over").onclick = () => {
+    if (story.commands.length && $("over").textContent === "Start over") { $("over").textContent = "Really start over?"; return; }
+    begin(); keep(); scrollTo(0, 0); typed.focus({ preventScroll: true });
+  };
+  document.querySelector("main").addEventListener("click", () => { if (getSelection().isCollapsed) typed.focus({ preventScroll: true }); });
+
+  odin.runWasm("game.wasm?v=867317f8e9", null, {
+    page: {
+      read_command: (ptr, cap) => new TextEncoder().encodeInto(current, new Uint8Array(memory.memory.buffer, ptr, cap)).written,
+      output: (ptr, len) => { said = memory.loadString(ptr, len); },
+    },
+  }, memory).then(() => {
+    begin();
+    load();
+    if (story.commands.length) down();
+    if (!matchMedia("(pointer: coarse)").matches) typed.focus({ preventScroll: true });
+  });
+</script>
+</body>
+</html>

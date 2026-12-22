@@ -1,0 +1,25 @@
+<!doctype html>
+<!-- Screenshot harness (not shipped): plays the real build in a full-window frame for headless Chrome's
+     --screenshot. tools/make_shots.sh serves it beside the build as shot.html?scene=<name>.
+     The scenes only make wrong guesses: a screenshot must not give a command away. -->
+<html><head><meta charset="utf-8"><style>html,body{margin:0;background:#f9f1a5;overflow:hidden}iframe{width:100vw;height:100vh;border:0;display:block}</style></head>
+<body><script>
+const SCENES = { title: [], cover: ["help"], guesses: ["help", "look", "look around", "north", "inventory", "please", "WHAT DO YOU WANT FROM ME"] };
+localStorage.clear();
+const name = new URLSearchParams(location.search).get("scene");
+const f = document.createElement("iframe");
+const run = () => {
+  const w = f.contentWindow, d = f.contentDocument;
+  if (!w.eval("story")) return setTimeout(run, 50);
+  if (name === "cover") {
+    d.querySelector("footer").remove();
+    d.head.insertAdjacentHTML("beforeend", "<style>body{font-size:30px}main{padding-top:40px}</style>");
+  }
+  for (const text of SCENES[name]) { d.getElementById("typed").value = text; d.getElementById("form").requestSubmit(); }
+  f.focus(); d.getElementById("typed").focus();
+  w.scrollTo(0, 0);
+};
+f.onload = run;
+f.src = "index.html";
+document.body.append(f);
+</script></body></html>
